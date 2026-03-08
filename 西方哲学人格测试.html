@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>西方哲学人格测试 — 你是哪位哲学家？</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--accent:#6c5ce7;--accent2:#a29bfe;--bg:#f0edff;--card:#fff;--text:#1a1a2e;--muted:#6b7280;--gold:#f6c343;--shadow:0 8px 32px rgba(108,92,231,.12)}
+body{font-family:-apple-system,"Segoe UI","Helvetica Neue",Arial,sans-serif;background:linear-gradient(135deg,#f5f3ff 0%,#ede9fe 50%,#e0e7ff 100%);color:var(--text);min-height:100vh}
+.app{max-width:680px;margin:0 auto;padding:20px 16px 40px}
+
+/* ===== 开始页 ===== */
+.start-page{text-align:center;padding:60px 20px 40px;animation:fadeUp .6s}
+.start-icon{font-size:72px;margin-bottom:16px;animation:float 3s ease-in-out infinite}
+.start-page h1{font-size:28px;font-weight:800;background:linear-gradient(135deg,var(--accent),#e84393);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:12px}
+.start-page .subtitle{color:var(--muted);font-size:15px;line-height:1.6;margin-bottom:8px}
+.start-tags{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:20px 0 32px}
+.start-tags span{background:rgba(108,92,231,.1);color:var(--accent);padding:6px 14px;border-radius:20px;font-size:13px;font-weight:500}
+.btn-start{background:linear-gradient(135deg,var(--accent),#e84393);color:#fff;border:none;padding:16px 48px;border-radius:50px;font-size:17px;font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(108,92,231,.3);transition:all .2s}
+.btn-start:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(108,92,231,.4)}
+
+/* ===== 答题页 ===== */
+.quiz-page{animation:fadeUp .4s}
+.quiz-header{background:var(--card);border-radius:16px;padding:20px;box-shadow:var(--shadow);margin-bottom:16px}
+.quiz-header h2{font-size:18px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.progress-wrap{display:flex;align-items:center;gap:12px}
+.progress-bar{flex:1;height:8px;background:#eef2ff;border-radius:99px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),#e84393);border-radius:99px;transition:width .3s}
+.progress-text{font-size:13px;color:var(--muted);font-weight:600;white-space:nowrap}
+
+.question-card{background:var(--card);border-radius:16px;padding:24px 20px;box-shadow:var(--shadow);margin-bottom:16px}
+.q-number{display:inline-block;background:linear-gradient(135deg,var(--accent),#e84393);color:#fff;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:700;margin-bottom:12px}
+.q-text{font-size:18px;font-weight:700;line-height:1.5;margin-bottom:20px}
+.options{display:grid;gap:10px}
+.opt{background:#fafafe;border:2px solid #e8e6f0;padding:14px 16px;border-radius:12px;cursor:pointer;transition:all .15s;font-size:15px;line-height:1.4;text-align:left;display:flex;align-items:center;gap:12px}
+.opt:hover{border-color:var(--accent2);background:#f8f6ff;transform:translateY(-1px)}
+.opt.selected{border-color:var(--accent);background:linear-gradient(135deg,rgba(108,92,231,.08),rgba(232,67,147,.05));box-shadow:0 2px 12px rgba(108,92,231,.15)}
+.opt-letter{width:28px;height:28px;border-radius:50%;background:#eef2ff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:var(--accent);flex-shrink:0;transition:all .15s}
+.opt.selected .opt-letter{background:var(--accent);color:#fff}
+
+.nav-bar{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
+.btn{padding:12px 24px;border-radius:12px;border:none;cursor:pointer;font-weight:600;font-size:14px;transition:all .15s}
+.btn-ghost{background:var(--card);border:1px solid #e8e6f0;color:var(--text)}
+.btn-ghost:hover{background:#f8f6ff}
+.btn-primary{background:linear-gradient(135deg,var(--accent),#e84393);color:#fff;box-shadow:0 4px 16px rgba(108,92,231,.25)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(108,92,231,.35)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none!important}
+
+/* ===== 结果页 ===== */
+.result-page{animation:fadeUp .5s}
+.result-hero{background:linear-gradient(135deg,#6c5ce7,#e84393);border-radius:20px;padding:32px 24px;color:#fff;text-align:center;margin-bottom:20px;position:relative;overflow:hidden}
+.result-hero::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(255,255,255,.08) 0%,transparent 60%);animation:shimmer 4s linear infinite}
+.result-emoji{font-size:64px;margin-bottom:12px;display:block}
+.result-hero h1{font-size:24px;font-weight:800;margin-bottom:6px}
+.result-hero .tagline{font-size:15px;opacity:.9}
+
+.result-card{background:var(--card);border-radius:16px;padding:24px 20px;box-shadow:var(--shadow);margin-bottom:16px}
+.result-card h3{font-size:16px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.result-card p{color:#444;line-height:1.7;font-size:15px}
+
+.trait-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.trait-item{padding:12px;border-radius:10px;font-size:14px;line-height:1.5}
+.trait-item.strength{background:#f0fdf4;color:#166534;border:1px solid #bbf7d0}
+.trait-item.weakness{background:#fef2f2;color:#991b1b;border:1px solid #fecaca}
+.trait-label{font-weight:600;font-size:12px;margin-bottom:4px;text-transform:uppercase}
+
+.score-bars{margin-top:12px}
+.score-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.score-name{width:60px;font-size:12px;font-weight:600;color:var(--muted);text-align:right;flex-shrink:0}
+.score-track{flex:1;height:10px;background:#eef2ff;border-radius:99px;overflow:hidden}
+.score-bar-fill{height:100%;border-radius:99px;transition:width .6s}
+.score-val{font-size:12px;font-weight:700;color:var(--text);width:24px;flex-shrink:0}
+
+/* ===== 付费解锁遮罩 ===== */
+.paywall{position:relative}
+.paywall-blur{filter:blur(8px);pointer-events:none;user-select:none}
+.paywall-overlay{position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.95) 40%,#fff 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px;border-radius:16px}
+.paywall-overlay .lock-icon{font-size:48px;margin-bottom:12px}
+.paywall-overlay h3{font-size:20px;font-weight:800;margin-bottom:8px}
+.paywall-overlay p{color:var(--muted);font-size:14px;margin-bottom:20px;text-align:center;line-height:1.5}
+.paywall-overlay .price{font-size:32px;font-weight:800;color:#e84393;margin-bottom:4px}
+.paywall-overlay .price-orig{color:var(--muted);text-decoration:line-through;font-size:14px;margin-bottom:20px}
+.btn-unlock{background:linear-gradient(135deg,#e84393,#fd79a8);color:#fff;border:none;padding:16px 48px;border-radius:50px;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(232,67,147,.3);transition:all .2s;animation:pulse 2s infinite}
+.btn-unlock:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(232,67,147,.4)}
+
+/* 已解锁提示 */
+.unlock-toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#00b894,#55efc4);color:#fff;padding:14px 28px;border-radius:50px;font-weight:700;font-size:15px;z-index:999;animation:slideDown .4s,fadeOut .4s 2s forwards;box-shadow:0 8px 24px rgba(0,184,148,.3)}
+
+.share-bar{display:flex;gap:10px;justify-content:center;margin-top:8px;flex-wrap:wrap}
+.btn-share{padding:12px 20px;border-radius:12px;border:none;cursor:pointer;font-weight:600;font-size:14px;transition:all .15s}
+.btn-share.wechat{background:#07c160;color:#fff}
+.btn-share.copy{background:var(--accent);color:#fff}
+.btn-share.retry{background:#fff;border:1px solid #e8e6f0;color:var(--text)}
+.btn-share:hover{transform:translateY(-1px);opacity:.9}
+
+.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:32px;padding:16px;line-height:1.6}
+
+/* ===== 动画 ===== */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes shimmer{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{box-shadow:0 8px 24px rgba(232,67,147,.3)}50%{box-shadow:0 8px 32px rgba(232,67,147,.5)}}
+@keyframes slideDown{from{opacity:0;transform:translate(-50%,-20px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes fadeOut{to{opacity:0;transform:translate(-50%,-10px)}}
+
+@media(max-width:480px){
+  .start-page h1{font-size:24px}
+  .trait-grid{grid-template-columns:1fr}
+  .result-hero h1{font-size:20px}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+
+<script>
+// ==================== 数据 ====================
+const QUESTIONS = [
+  {id:1,text:'你在判断一件事是否正确时最看重：',options:[
+    {id:'a',text:'追求理念的真理与完美形式',type:'plato'},
+    {id:'b',text:'经验与观察支持的结论',type:'hume'},
+    {id:'c',text:'是否符合道德义务与普遍法则',type:'kant'},
+    {id:'d',text:'是否能促进最大幸福（结果）',type:'mill'}
+  ]},
+  {id:2,text:'面对人生意义的追问，你更倾向：',options:[
+    {id:'a',text:'存在先于本质，我要自我创造意义',type:'sartre'},
+    {id:'b',text:'追寻伟大意志与自我超越',type:'nietzsche'},
+    {id:'c',text:'通过理性与系统去理解世界',type:'aristotle'},
+    {id:'d',text:'怀疑确定性的普遍说法，信任经验',type:'hume'}
+  ]},
+  {id:3,text:'你理想的学习方式是：',options:[
+    {id:'a',text:'通过抽象思辨把握本质（理论优先）',type:'plato'},
+    {id:'b',text:'循序渐进、归纳法与实践结合',type:'aristotle'},
+    {id:'c',text:'怀着怀疑与实验的心态去检验',type:'descartes'},
+    {id:'d',text:'以他人感受与事实为准，重经验',type:'hume'}
+  ]},
+  {id:4,text:'当你需要做重大决策，最先依靠：',options:[
+    {id:'a',text:'内在良知与义务感（应该做什么）',type:'kant'},
+    {id:'b',text:'长期后果和总体幸福',type:'mill'},
+    {id:'c',text:'直觉与意志的强度（我想成为什么）',type:'nietzsche'},
+    {id:'d',text:'先怀疑假设，再一步步证明',type:'descartes'}
+  ]},
+  {id:5,text:'你更认同哪种政治/社会理想：',options:[
+    {id:'a',text:'有序等级与美德教化（古典政治）',type:'aristotle'},
+    {id:'b',text:'实现最大多数人的最大幸福',type:'mill'},
+    {id:'c',text:'个人自由与责任优先',type:'sartre'},
+    {id:'d',text:'通过理性推理与原则构建制度',type:'kant'}
+  ]},
+  {id:6,text:'在面对痛苦与不安时你通常：',options:[
+    {id:'a',text:'挑战并超越自我，成为更强大的个体',type:'nietzsche'},
+    {id:'b',text:'寻求理性的解释并重建信念',type:'descartes'},
+    {id:'c',text:'依靠习惯与经验来缓和情绪',type:'hume'},
+    {id:'d',text:'强调承担与选择的自由，主动负责',type:'sartre'}
+  ]},
+  {id:7,text:'你眼中的"真理"最接近：',options:[
+    {id:'a',text:'永恒不变的理念世界',type:'plato'},
+    {id:'b',text:'可被理性方法验证的确定知识',type:'descartes'},
+    {id:'c',text:'经验归纳的规律，但永远可修正',type:'hume'},
+    {id:'d',text:'由个体自由选择赋予的意义',type:'sartre'}
+  ]},
+  {id:8,text:'你更欣赏的人格特质是：',options:[
+    {id:'a',text:'正义与理想主义',type:'plato'},
+    {id:'b',text:'勇气与自我超越',type:'nietzsche'},
+    {id:'c',text:'理性与自律',type:'kant'},
+    {id:'d',text:'同理心与务实',type:'mill'}
+  ]},
+  {id:9,text:'你对"自由"的理解更接近：',options:[
+    {id:'a',text:'自由是认识必然性后的自觉行动',type:'plato'},
+    {id:'b',text:'自由是不受外界强制的个人选择',type:'sartre'},
+    {id:'c',text:'自由是遵循理性法则的自律',type:'kant'},
+    {id:'d',text:'自由是追求幸福的权利',type:'mill'}
+  ]},
+  {id:10,text:'你在团队中通常扮演的角色：',options:[
+    {id:'a',text:'提出愿景与理想方向',type:'plato'},
+    {id:'b',text:'分析问题并制定方案',type:'descartes'},
+    {id:'c',text:'协调各方利益与感受',type:'hume'},
+    {id:'d',text:'推动执行与突破瓶颈',type:'nietzsche'}
+  ]},
+  {id:11,text:'你认为教育的核心目的是：',options:[
+    {id:'a',text:'引导灵魂转向，认识真善美',type:'plato'},
+    {id:'b',text:'培养实践智慧与公民美德',type:'aristotle'},
+    {id:'c',text:'训练独立思考与批判能力',type:'descartes'},
+    {id:'d',text:'促进个人与社会的幸福',type:'mill'}
+  ]},
+  {id:12,text:'面对不确定的未来，你的态度是：',options:[
+    {id:'a',text:'用理性规划尽可能减少不确定性',type:'descartes'},
+    {id:'b',text:'接受不确定性，凭经验灵活应对',type:'hume'},
+    {id:'c',text:'在不确定中创造自己的道路',type:'sartre'},
+    {id:'d',text:'坚守原则，不因环境改变立场',type:'kant'}
+  ]},
+  {id:13,text:'你如何看待艺术与美：',options:[
+    {id:'a',text:'艺术是对永恒理念的模仿与追求',type:'plato'},
+    {id:'b',text:'艺术是个人意志与创造力的表达',type:'nietzsche'},
+    {id:'c',text:'艺术应服务于社会福祉与教化',type:'mill'},
+    {id:'d',text:'艺术是人在自由中的存在表达',type:'sartre'}
+  ]},
+  {id:14,text:'你与朋友争论时更倾向：',options:[
+    {id:'a',text:'坚持逻辑与证据，追求真理',type:'descartes'},
+    {id:'b',text:'尊重对方感受，寻求共识',type:'hume'},
+    {id:'c',text:'坚守自己的原则立场',type:'kant'},
+    {id:'d',text:'激烈表达，不怕冲突',type:'nietzsche'}
+  ]},
+  {id:15,text:'你认为幸福的本质是：',options:[
+    {id:'a',text:'灵魂的和谐与对善的追求',type:'plato'},
+    {id:'b',text:'符合美德的实践活动',type:'aristotle'},
+    {id:'c',text:'快乐与痛苦的总体平衡',type:'mill'},
+    {id:'d',text:'在自由选择中实现自我',type:'sartre'}
+  ]},
+  {id:16,text:'你在公开演讲时最希望：',options:[
+    {id:'a',text:'以严密逻辑说服听众',type:'descartes'},
+    {id:'b',text:'用数据与事实打动人心',type:'hume'},
+    {id:'c',text:'启发他人反思自身价值',type:'sartre'},
+    {id:'d',text:'用理念和典范影响听众',type:'plato'}
+  ]},
+  {id:17,text:'你认为理想的领导者应具备：',options:[
+    {id:'a',text:'激发追随者自我超越的魅力',type:'nietzsche'},
+    {id:'b',text:'理性、守法与一致的道德表率',type:'kant'},
+    {id:'c',text:'培养公民美德并维护社会秩序',type:'aristotle'},
+    {id:'d',text:'关注民众幸福的政策导向',type:'mill'}
+  ]},
+  {id:18,text:'关于宗教或形而上学，你更倾向：',options:[
+    {id:'a',text:'形而上学可以帮助把握理念与善',type:'plato'},
+    {id:'b',text:'理性怀疑宗教断言并追问证据',type:'descartes'},
+    {id:'c',text:'宗教主张应接受经验与效用检验',type:'hume'},
+    {id:'d',text:'形而上学应服务于个体自由与创造',type:'sartre'}
+  ]},
+  {id:19,text:'你在面对道德困境时会：',options:[
+    {id:'a',text:'问：这是否能成为普遍法则？',type:'kant'},
+    {id:'b',text:'评估行动后果对幸福的影响',type:'mill'},
+    {id:'c',text:'参考个人和社会的长期美德',type:'aristotle'},
+    {id:'d',text:'考虑是否能体现我的意志与价值',type:'nietzsche'}
+  ]},
+  {id:20,text:'你怎么看待传统与权威：',options:[
+    {id:'a',text:'传统有其教育与秩序价值，需继承',type:'aristotle'},
+    {id:'b',text:'要批判审视，不能盲从',type:'nietzsche'},
+    {id:'c',text:'理性原则高于非理性的传统',type:'descartes'},
+    {id:'d',text:'关注传统是否促进大众福祉',type:'mill'}
+  ]},
+  {id:21,text:'你认为知识的来源主要是：',options:[
+    {id:'a',text:'理性与先天观念',type:'plato'},
+    {id:'b',text:'演绎与逻辑推理',type:'descartes'},
+    {id:'c',text:'经验、印象与习惯',type:'hume'},
+    {id:'d',text:'观察事实并结合目的性解释',type:'aristotle'}
+  ]},
+  {id:22,text:'你对"个人与社会"的看法更接近：',options:[
+    {id:'a',text:'个人应为更高理念或国家服务',type:'plato'},
+    {id:'b',text:'社会目标若能增进幸福则合理',type:'mill'},
+    {id:'c',text:'个人自由与选择是存在的核心',type:'sartre'},
+    {id:'d',text:'个人与社会的美德共同塑造良好生活',type:'aristotle'}
+  ]},
+  {id:23,text:'当你遇到复杂的伦理问题，你更可能：',options:[
+    {id:'a',text:'回到原则与义务来判定',type:'kant'},
+    {id:'b',text:'衡量不同方案的总体效用',type:'mill'},
+    {id:'c',text:'从个人经验和情感出发',type:'hume'},
+    {id:'d',text:'强调个体的自由抉择',type:'sartre'}
+  ]},
+  {id:24,text:'你对科学的态度是：',options:[
+    {id:'a',text:'科学是认识世界的最佳工具',type:'descartes'},
+    {id:'b',text:'科学有用但不能解释一切',type:'aristotle'},
+    {id:'c',text:'科学建立在经验归纳上，有局限',type:'hume'},
+    {id:'d',text:'科学应服务于人类自由与解放',type:'sartre'}
+  ]},
+  {id:25,text:'你认为人性本质上是：',options:[
+    {id:'a',text:'追求善与理念的灵魂',type:'plato'},
+    {id:'b',text:'理性与感性的复合体',type:'aristotle'},
+    {id:'c',text:'由意志驱动的力量',type:'nietzsche'},
+    {id:'d',text:'没有固定本质，由选择定义',type:'sartre'}
+  ]},
+  {id:26,text:'面对社会不公，你会：',options:[
+    {id:'a',text:'诉诸普遍的道德法则来批判',type:'kant'},
+    {id:'b',text:'计算改革方案的整体效益',type:'mill'},
+    {id:'c',text:'以个人行动来反抗与改变',type:'nietzsche'},
+    {id:'d',text:'从经验出发寻找务实的解决方案',type:'hume'}
+  ]},
+  {id:27,text:'你更喜欢的思考方式是：',options:[
+    {id:'a',text:'从第一原理出发，演绎推理',type:'descartes'},
+    {id:'b',text:'从具体案例归纳，寻找规律',type:'hume'},
+    {id:'c',text:'辩证思考，综合不同观点',type:'aristotle'},
+    {id:'d',text:'直觉与灵感驱动的创造性思维',type:'nietzsche'}
+  ]},
+  {id:28,text:'你认为死亡意味着：',options:[
+    {id:'a',text:'灵魂回归理念世界',type:'plato'},
+    {id:'b',text:'存在的终结，更应珍惜当下选择',type:'sartre'},
+    {id:'c',text:'自然规律的一部分',type:'hume'},
+    {id:'d',text:'激发我们超越自我的动力',type:'nietzsche'}
+  ]},
+  {id:29,text:'你在阅读时更偏好：',options:[
+    {id:'a',text:'哲学经典与形而上学著作',type:'plato'},
+    {id:'b',text:'科学方法论与逻辑学',type:'descartes'},
+    {id:'c',text:'伦理学与政治哲学',type:'kant'},
+    {id:'d',text:'文学、存在主义与人文作品',type:'sartre'}
+  ]},
+  {id:30,text:'如果用一句话总结你的人生哲学：',options:[
+    {id:'a',text:'认识你自己，追求至善',type:'plato'},
+    {id:'b',text:'我思故我在',type:'descartes'},
+    {id:'c',text:'成为你自己',type:'nietzsche'},
+    {id:'d',text:'人是被判定为自由的',type:'sartre'}
+  ]}
+];
+
+const RESULTS = {
+  plato:{
+    emoji:'🏛️',title:'柏拉图型 — 理念追寻者',short:'追求永恒真理与完美形式',
+    color:'#6c5ce7',
+    desc:'你天生追求超越现实的理想与真理，相信在纷繁表象之下存在永恒不变的理念世界。你善于抽象思考，注重精神层面的追求，对美、善、正义有着深刻的洞察。你适合从事哲学研究、教育、艺术创作与文化传播等领域。',
+    strengths:['理想主义与远见','抽象思维能力强','追求真善美'],
+    weaknesses:['可能脱离现实','对不完美的容忍度低']
+  },
+  aristotle:{
+    emoji:'📚',title:'亚里士多德型 — 实践智慧者',short:'平衡理论与实践，注重美德',
+    color:'#00b894',
+    desc:'你重视实践智慧，强调通过观察与目的性理解事物。喜欢平衡理论与实践，注重培养美德与实现人的功能。你善于在复杂情境中找到中庸之道，适合教育、管理、政策与应用研究。',
+    strengths:['务实且有方法','注重平衡与美德','适应力强'],
+    weaknesses:['可能保守','在创新上步伐缓慢']
+  },
+  descartes:{
+    emoji:'🔬',title:'笛卡尔型 — 方法怀疑者',short:'怀疑与理性并重，追求确定性',
+    color:'#0984e3',
+    desc:'你以方法性的怀疑为工具，通过理性和清晰的论证重建知识体系。你在决策时讲求逻辑与严谨，擅长分解复杂问题。适合科学、工程与理论研究。',
+    strengths:['逻辑清晰','方法论强','善于分析'],
+    weaknesses:['可能过于抽离情感','对不确定性容忍度低']
+  },
+  nietzsche:{
+    emoji:'⚡',title:'尼采型 — 意志与超越者',short:'强调个体意志、创造与自我超越',
+    color:'#e17055',
+    desc:'你推崇个人力量与自我超越，擅长挑战权威与常规，具有强烈的创造欲和独立精神。你不满足于平庸，总是追求更高的自我实现。适合艺术、创业、领导与创新领域。',
+    strengths:['勇于创新','个人意志强','挑战常规'],
+    weaknesses:['可能冲动或孤立','对社会规则敏感度低']
+  },
+  kant:{
+    emoji:'⚖️',title:'康德型 — 道德法则的捍卫者',short:'重视义务、尊严与普遍法则',
+    color:'#636e72',
+    desc:'你强调道德义务与普遍化的理性法则，注重人格的尊严与道德原则。做事有原则并重视正当性。你是团队中的道德标杆，适合法律、伦理、公共政策与学术讨论。',
+    strengths:['原则性强','道德判断稳健','重视正义'],
+    weaknesses:['可能僵化','在情境适应上显得刻板']
+  },
+  hume:{
+    emoji:'🌊',title:'休谟型 — 经验主义与怀疑者',short:'信任经验与情感，注重事实与习惯',
+    color:'#00cec9',
+    desc:'你偏好以经验为基础判断，怀疑不经证实的形而上学主张。你善于从事实出发，重视人类情感与习惯在行为中的作用。适合社会研究、数据分析与传播。',
+    strengths:['注重证据','现实感强','沟通能力好'],
+    weaknesses:['可能过于怀疑抽象理论','缺乏体系化思考']
+  },
+  sartre:{
+    emoji:'🕊️',title:'萨特型 — 存在主义实践者',short:'强调自由、选择与责任，重视主体性',
+    color:'#fd79a8',
+    desc:'你认为存在先于本质，强调个人的自由与选择。你愿意承担选择带来的后果，并通过行动定义自我。你对生命意义有着深刻的思考，适合创意工作、咨询、人文社科与独立职业。',
+    strengths:['自主性强','对意义敏感','能承担责任'],
+    weaknesses:['有时焦虑','对结构性限制耐受度低']
+  },
+  mill:{
+    emoji:'🌍',title:'密尔型 — 功利主义实践者',short:'注重结果与幸福，兼顾自由与福利',
+    color:'#fdcb6e',
+    desc:'你看重行为的后果与对整体幸福的影响，同时关注个人自由。你善于从社会整体视角衡量政策与行动的得失。适合公共政策、社会学与非营利领域。',
+    strengths:['关注结果','同情心强','权衡能力好'],
+    weaknesses:['可能忽视个体权利细节','对原则性问题有时妥协']
+  }
+};
+
+const BAR_COLORS = ['#6c5ce7','#e84393','#00b894','#0984e3','#e17055','#fdcb6e','#00cec9','#fd79a8'];
+
+// ==================== 状态管理 ====================
+let state = { page:'start', index:0, answers:{}, unlocked:false };
+
+function setState(patch){
+  Object.assign(state, patch);
+  render();
+}
+
+// ==================== 计分逻辑 ====================
+function calcScores(){
+  const s = {};
+  Object.keys(RESULTS).forEach(k => s[k]=0);
+  Object.values(state.answers).forEach(type => { if(s[type]!==undefined) s[type]++; });
+  return s;
+}
+
+function getTopResult(){
+  const s = calcScores();
+  let top = 'plato', max = 0;
+  for(const k in s){ if(s[k]>max){max=s[k];top=k;} }
+  return top;
+}
+
+// ==================== 渲染函数 ====================
+function render(){
+  const app = document.getElementById('app');
+  if(state.page==='start') app.innerHTML = renderStart();
+  else if(state.page==='quiz') app.innerHTML = renderQuiz();
+  else if(state.page==='result') app.innerHTML = renderResult();
+  bindEvents();
+}
+
+function renderStart(){
+  return `
+    <div class="start-page">
+      <div class="start-icon">🏛️</div>
+      <h1>西方哲学人格测试</h1>
+      <p class="subtitle">30道精选题目，测出你内心深处的哲学灵魂<br/>你是理性的笛卡尔，还是自由的萨特？</p>
+      <div class="start-tags">
+        <span>🎯 30道题</span><span>🧠 8种人格</span><span>⏱️ 5分钟</span><span>📊 专业报告</span>
+      </div>
+      <button class="btn-start" onclick="setState({page:'quiz',index:0,answers:{}})">开始测试</button>
+    </div>
+    <div class="footer">已有 ${(Math.floor(Math.random()*5000)+12000).toLocaleString()} 人完成测试</div>
+  `;
+}
+
+function renderQuiz(){
+  const q = QUESTIONS[state.index];
+  const total = QUESTIONS.length;
+  const pct = ((state.index)/total*100).toFixed(0);
+  const selected = state.answers[q.id] || null;
+  const letters = ['A','B','C','D'];
+
+  return `
+    <div class="quiz-page">
+      <div class="quiz-header">
+        <h2>🏛️ 西方哲学人格测试</h2>
+        <div class="progress-wrap">
+          <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+          <div class="progress-text">${state.index+1} / ${total}</div>
+        </div>
+      </div>
+      <div class="question-card">
+        <span class="q-number">第 ${state.index+1} 题</span>
+        <div class="q-text">${q.text}</div>
+        <div class="options">
+          ${q.options.map((o,i) => `
+            <div class="opt ${selected===o.type?'selected':''}" data-type="${o.type}" data-qid="${q.id}">
+              <span class="opt-letter">${letters[i]}</span>
+              <span>${o.text}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+      <div class="nav-bar">
+        <button class="btn btn-ghost" ${state.index===0?'disabled':''} data-action="prev">← 上一题</button>
+        <button class="btn btn-primary" ${!selected?'disabled':''} data-action="next">${state.index===total-1?'查看结果 →':'下一题 →'}</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderResult(){
+  const topKey = getTopResult();
+  const result = RESULTS[topKey];
+  const scores = calcScores();
+  const maxScore = Math.max(...Object.values(scores),1);
+
+  // 免费预览区：标题+简介
+  const freeSection = `
+    <div class="result-hero" style="background:linear-gradient(135deg,${result.color},#e84393)">
+      <span class="result-emoji">${result.emoji}</span>
+      <h1>${result.title}</h1>
+      <div class="tagline">${result.short}</div>
+    </div>
+  `;
+
+  // 付费内容区
+  const paidContent = `
+    <div class="result-card">
+      <h3>📖 性格深度解析</h3>
+      <p>${result.desc}</p>
+    </div>
+    <div class="result-card">
+      <h3>💡 优势与成长空间</h3>
+      <div class="trait-grid">
+        ${result.strengths.map(s=>`<div class="trait-item strength"><div class="trait-label">✅ 优势</div>${s}</div>`).join('')}
+        ${result.weaknesses.map(w=>`<div class="trait-item weakness"><div class="trait-label">⚠️ 待提升</div>${w}</div>`).join('')}
+      </div>
+    </div>
+    <div class="result-card">
+      <h3>📊 八维哲学倾向图谱</h3>
+      <div class="score-bars">
+        ${Object.entries(scores).sort((a,b)=>b[1]-a[1]).map(([k,v],i)=>{
+          const r = RESULTS[k];
+          const pct = (v/maxScore*100).toFixed(0);
+          return `<div class="score-row">
+            <span class="score-name">${r.emoji} ${r.title.split('—')[0].replace('型','')}</span>
+            <div class="score-track"><div class="score-bar-fill" style="width:${pct}%;background:${BAR_COLORS[i%8]}"></div></div>
+            <span class="score-val">${v}</span>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+    <div class="result-card">
+      <h3>🎯 适合你的发展方向</h3>
+      <p>${getCareerAdvice(topKey)}</p>
+    </div>
+  `;
+
+  // 分享与操作区
+  const shareSection = `
+    <div class="result-card" style="text-align:center">
+      <h3 style="justify-content:center">🔗 分享你的结果</h3>
+      <p style="margin-bottom:12px">让朋友也来测测，看看你们是哪对哲学CP！</p>
+      <div class="share-bar">
+        <button class="btn-share copy" data-action="copy">📋 复制结果</button>
+        <button class="btn-share retry" data-action="retry">🔄 重新测试</button>
+      </div>
+    </div>
+  `;
+
+  if(state.unlocked){
+    return `<div class="result-page">${freeSection}${paidContent}${shareSection}</div>
+    <div class="footer">© 西方哲学人格测试 | 仅供娱乐参考</div>`;
+  }
+
+  // 未解锁：显示模糊遮罩
+  return `
+    <div class="result-page">
+      ${freeSection}
+      <div class="paywall">
+        <div class="paywall-blur">${paidContent}</div>
+        <div class="paywall-overlay">
+          <div class="lock-icon">🔒</div>
+          <h3>解锁你的完整报告</h3>
+          <p>包含性格深度解析、优势与成长空间<br/>八维哲学倾向图谱、发展方向建议</p>
+          <div class="price">¥1.99</div>
+          <div class="price-orig">原价 ¥9.90</div>
+          <button class="btn-unlock" data-action="unlock">立即解锁完整报告</button>
+        </div>
+      </div>
+      <div class="result-card" style="text-align:center;margin-top:16px">
+        <button class="btn-share retry" data-action="retry">🔄 重新测试</button>
+      </div>
+    </div>
+    <div class="footer">© 西方哲学人格测试 | 仅供娱乐参考</div>
+  `;
+}
+
+function getCareerAdvice(type){
+  const advice = {
+    plato:'基于你的理念追寻者特质，你适合从事需要深度思考和理想主义的领域，如哲学研究、教育工作者、文化策展、艺术评论、政策研究等。你的抽象思维能力是你最大的优势，建议在保持理想的同时，培养将理念落地的实践能力。',
+    aristotle:'作为实践智慧者，你在需要平衡多方利益的领域会如鱼得水。推荐方向包括：教育管理、企业咨询、公共政策制定、项目管理等。你的中庸之道和务实精神是团队中不可或缺的稳定力量。',
+    descartes:'你的方法论思维和逻辑分析能力使你在科学研究、数据分析、软件工程、战略咨询等领域具有天然优势。建议在保持理性严谨的同时，适当培养对不确定性的包容心态。',
+    nietzsche:'你的超越精神和创造力使你天生适合创业、艺术创作、品牌建设、创新管理等领域。你的独立精神是你最大的资产，但也要注意在团队协作中保持开放和包容。',
+    kant:'你的原则性和道德判断力使你在法律、伦理咨询、合规管理、学术研究等领域表现出色。你是团队中的道德标杆，建议在坚守原则的同时，培养灵活应对复杂情境的能力。',
+    hume:'你的经验主义和务实精神使你在社会研究、市场分析、用户研究、新闻传播等领域具有独特优势。你善于从数据和事实中发现规律，建议在此基础上培养更系统化的理论框架。',
+    sartre:'你的自由精神和对意义的敏感使你在创意产业、心理咨询、自由职业、人文写作等领域能够充分发挥。你的自主性是你最大的优势，建议在追求自由的同时建立稳定的支持系统。',
+    mill:'你的全局视角和同理心使你在公共政策、社会企业、非营利组织、社区发展等领域能够创造最大价值。你善于权衡利弊，建议在关注整体效益的同时，也关注个体的独特需求。'
+  };
+  return advice[type] || '';
+}
+
+// ==================== 事件绑定 ====================
+function bindEvents(){
+  // 选项点击
+  document.querySelectorAll('.opt').forEach(el=>{
+    el.addEventListener('click',function(){
+      const qid = parseInt(this.dataset.qid);
+      const type = this.dataset.type;
+      state.answers[qid] = type;
+      render();
+    });
+  });
+
+  // 导航按钮
+  document.querySelectorAll('[data-action]').forEach(el=>{
+    el.addEventListener('click',function(){
+      const action = this.dataset.action;
+      if(action==='prev' && state.index>0) setState({index:state.index-1});
+      else if(action==='next'){
+        if(state.index < QUESTIONS.length-1) setState({index:state.index+1});
+        else setState({page:'result'});
+      }
+      else if(action==='unlock') handleUnlock();
+      else if(action==='retry') setState({page:'start',index:0,answers:{},unlocked:false});
+      else if(action==='copy') handleCopy();
+    });
+  });
+}
+
+function handleUnlock(){
+  // ============================================================
+  // 💰 付费解锁接入点 — 在此接入你的支付逻辑
+  // ============================================================
+  // 方案一：跳转到小红书/微店商品链接
+  // window.location.href = 'https://你的商品链接';
+  
+  // 方案二：弹出收款二维码（微信/支付宝）
+  // showQRCode();
+  
+  // 方案三：对接第三方支付（如虎皮椒等免签约支付）
+  // callPaymentAPI();
+
+  // 当前演示模式：直接解锁（上线时替换为真实支付逻辑）
+  state.unlocked = true;
+  render();
+  // 显示解锁成功提示
+  const toast = document.createElement('div');
+  toast.className = 'unlock-toast';
+  toast.textContent = '🎉 解锁成功！查看你的完整报告';
+  document.body.appendChild(toast);
+  setTimeout(()=>toast.remove(), 2500);
+}
+
+function handleCopy(){
+  const topKey = getTopResult();
+  const result = RESULTS[topKey];
+  const text = `我做了《西方哲学人格测试》，测出我是：${result.title} — ${result.short}。你也来测测看！`;
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(text).then(()=>alert('已复制到剪贴板，快去分享吧！'));
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+    alert('已复制到剪贴板，快去分享吧！');
+  }
+}
+
+// ==================== 启动 ====================
+render();
+</script>
+</body>
+</html>
